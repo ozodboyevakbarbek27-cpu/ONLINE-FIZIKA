@@ -510,9 +510,9 @@ const sp=tg?.initDataUnsafe?.start_param;if(sp&&/^[A-Za-z0-9]{5}$/.test(sp))join
 const CATS=[['1',60],['5',300],['10',600],['60',3600],['1440',86400]],CAT_BY={60:'1',300:'5',600:'10',3600:'60',86400:'1440'};
 const LBLS={uz:{1:'1 daqiqa',5:'5 daqiqa',10:'10 daqiqa',60:'1 soat',1440:'1 kun'},ru:{1:'1 мин',5:'5 мин',10:'10 мин',60:'1 час',1440:'1 день'},en:{1:'1 min',5:'5 min',10:'10 min',60:'1 hour',1440:'1 day'}};
 const CL=k=>LBLS[lang][k],NT='chessuz/v2/n/',UT='chessuz/v2/u/',RTOP='chessuz/v2/r/';
-Object.assign(T.uz,{reg:'Ro‘yxatdan o‘tish',rgs:'Foydalanuvchi nomini tanlang',rghint:'Nom noyob bo‘ladi: a–z, 0–9, _ (3–16 belgi). Keyin o‘zgartirib bo‘lmaydi',taken:'Bu nom band. Boshqasini tanlang',badname:'3–16 ta belgi: a–z, 0–9 yoki _',needtg:'Reyting uchun Telegram bot orqali kiring va ro‘yxatdan o‘ting',pickt:'O‘yin vaqtini tanlang',lbnote:'Botga kirgan o‘yinchilar. Har bir vaqt uchun alohida ELO',fidph:'@nom yoki ID'});
-Object.assign(T.ru,{reg:'Регистрация',rgs:'Выберите имя пользователя',rghint:'Имя уникально: a–z, 0–9, _ (3–16 символов). Потом изменить нельзя',taken:'Это имя занято. Выберите другое',badname:'3–16 символов: a–z, 0–9 или _',needtg:'Для рейтинга зайдите через Telegram-бота и зарегистрируйтесь',pickt:'Выберите время партии',lbnote:'Игроки, зашедшие в бота. Отдельный ELO для каждого времени',fidph:'@имя или ID'});
-Object.assign(T.en,{reg:'Sign up',rgs:'Choose a username',rghint:'Must be unique: a–z, 0–9, _ (3–16 chars). Cannot be changed later',taken:'This name is taken. Pick another',badname:'3–16 chars: a–z, 0–9 or _',needtg:'Open the Telegram bot and sign up to use ratings',pickt:'Choose game time',lbnote:'Players who joined the bot. Separate ELO for each time control',fidph:'@name or ID'});
+Object.assign(T.uz,{reg:'Ro‘yxatdan o‘tish',rgs:'Foydalanuvchi nomini tanlang',rghint:'Nom noyob bo‘ladi: a–z, 0–9, _ (3–16 belgi). Keyin o‘zgartirib bo‘lmaydi',taken:'Bu nom band. Boshqasini tanlang',badname:'3–16 ta belgi: a–z, 0–9 yoki _',needtg:'Reyting uchun Telegram bot orqali kiring va ro‘yxatdan o‘ting',pickt:'O‘yin vaqtini tanlang',lbnote:'Botga kirgan o‘yinchilar. Har bir vaqt uchun alohida ELO',fidph:'@nom yoki ID',myplace:'Sizning o‘rningiz',openprof:'Profilni ochish'});
+Object.assign(T.ru,{reg:'Регистрация',rgs:'Выберите имя пользователя',rghint:'Имя уникально: a–z, 0–9, _ (3–16 символов). Потом изменить нельзя',taken:'Это имя занято. Выберите другое',badname:'3–16 символов: a–z, 0–9 или _',needtg:'Для рейтинга зайдите через Telegram-бота и зарегистрируйтесь',pickt:'Выберите время партии',lbnote:'Игроки, зашедшие в бота. Отдельный ELO для каждого времени',fidph:'@имя или ID',myplace:'Ваше место',openprof:'Открыть профиль'});
+Object.assign(T.en,{reg:'Sign up',rgs:'Choose a username',rghint:'Must be unique: a–z, 0–9, _ (3–16 chars). Cannot be changed later',taken:'This name is taken. Pick another',badname:'3–16 chars: a–z, 0–9 or _',needtg:'Open the Telegram bot and sign up to use ratings',pickt:'Choose game time',lbnote:'Players who joined the bot. Separate ELO for each time control',fidph:'@name or ID',myplace:'Your rank',openprof:'Open profile'});
 document.body.insertAdjacentHTML('afterbegin','<div class="s" id="reg"><div class="hd"><h1>♟ UZB <span>CHESS</span></h1><p class="sub" id="rgs"></p></div><div class="card"><small id="rghint"></small><input id="rgi" maxlength="16" autocapitalize="none" autocomplete="off" placeholder="username"><button id="rgb" onclick="claimName()"></button></div></div><div class="s" id="rcat"><button class="g" onclick="show(\'m\')" data-i="back"></button><h2 data-i="pickt"></h2><div class="grid" id="rcl"></div></div>');
 // ---- ratinglar (har bir vaqt uchun alohida)
 const XR=Object.assign({},ld('xr',{}));CATS.forEach(([k])=>{XR[k]=Object.assign({e:1000,g:0,w:0,d:0,l:0,pk:1000},XR[k])});RR.e=XR['5'].e;
@@ -521,9 +521,10 @@ let REG=ld('un',''),LCAT='5',LBD=null;if(REG)P.name=REG;
 function pubRet(tp,body){if(typeof mqtt==='undefined')return;BRK.forEach(u=>{try{const c=mqtt.connect(u,{connectTimeout:6000,reconnectPeriod:0});c.on('connect',()=>c.publish(tp,body,{qos:1,retain:true},()=>{try{c.end()}catch{}}));c.on('error',()=>{});setTimeout(()=>{try{c.end(true)}catch{}},9000)}catch{}})}
 function topicGet(tp,cb){if(typeof mqtt==='undefined')return cb(undefined);let done=0,ups=0;const cs=[],fin=v=>{if(done)return;done=1;clearTimeout(tm);cs.forEach(c=>{try{c.end(true)}catch{}});cb(v)},tm=setTimeout(()=>fin(ups?null:undefined),3500);
 BRK.forEach(u=>{let c;try{c=mqtt.connect(u,{connectTimeout:6000,reconnectPeriod:0})}catch{return}cs.push(c);c.on('connect',()=>{ups++;c.subscribe(tp,{qos:1})});c.on('message',(a,b)=>{try{fin(JSON.parse(b.toString()))}catch{}});c.on('error',()=>{})})}
-function fetchRanks(cb){if(typeof mqtt==='undefined')return cb(null);const m={},cs=[];let fin=0;const end=()=>{if(fin)return;fin=1;cs.forEach(c=>{try{c.end(true)}catch{}});cb(Object.values(m))};
+function fetchRanks(cb){const C=()=>ld('rkc',{});if(typeof mqtt==='undefined')return cb(Object.values(C()));const m={},cs=[];let fin=0;
+const end=()=>{if(fin)return;fin=1;cs.forEach(c=>{try{c.end(true)}catch{}});const c=C();Object.values(m).forEach(x=>{c[x.u]=x});const ks=Object.keys(c);if(ks.length>300)ks.sort((a,b)=>c[a].ts-c[b].ts).slice(0,ks.length-300).forEach(k=>delete c[k]);sv('rkc',c);cb(Object.values(c))};
 BRK.forEach(u=>{let c;try{c=mqtt.connect(u,{connectTimeout:6000,reconnectPeriod:0})}catch{return}cs.push(c);c.on('connect',()=>c.subscribe(RTOP+'+',{qos:1}));
-c.on('message',(a,b)=>{try{const d=JSON.parse(b.toString());if(!d||!d.u||!/^[a-z0-9_]{3,16}$/.test(d.n||''))return;const o=m[d.u];if(!o||d.ts>o.ts)m[d.u]={u:String(d.u).slice(0,24),n:d.n,ts:+d.ts||0,r:d.r&&typeof d.r==='object'?d.r:{}}}catch{}});c.on('error',()=>{})});setTimeout(end,4500)}
+c.on('message',(a,b)=>{try{const d=JSON.parse(b.toString());if(!d||!d.u||!/^[a-z0-9_]{3,16}$/.test(d.n||''))return;const o=m[d.u];if(!o||d.ts>o.ts)m[d.u]={u:String(d.u).slice(0,24),n:d.n,ts:+d.ts||0,r:d.r&&typeof d.r==='object'?d.r:{}}}catch{}});c.on('error',()=>{})});setTimeout(end,6500)}
 function pubRank(){if(!REG)return;clearTimeout(pubRank.h);pubRank.h=setTimeout(()=>{const r={};CATS.forEach(([k])=>{r[k]={e:XR[k].e,g:XR[k].g}});pubRet(RTOP+UID,JSON.stringify({u:UID,n:REG,ts:Date.now(),r}))},1500)}
 // ---- ro'yxatdan o'tish (noyob username)
 function showReg(){$('rgs').textContent=t('rgs');$('rghint').textContent=t('rghint');$('rgb').textContent=t('reg');show('reg')}
@@ -554,18 +555,21 @@ GH.unshift({t:Date.now(),m:g.mode,rt:rated?1:0,o:g.mode==='bot'?'🤖 '+t('l'+g.
 el.insertAdjacentHTML('afterbegin',`<div class="card"><div class="sg">${CATS.map(([k])=>cell(CL(k)+' · '+XR[k].g,XR[k].e)).join('')}</div><small style="display:block;margin-top:6px">${t('elonote')}</small></div>`)}}
 {const _pr=prof;prof=function(){_pr();$('pn').readOnly=!!REG;if(REG)$('pn').value='@'+REG}}
 saveP=function(){toast('✅')};
-// ---- reyting jadvali (vaqt bo'yicha)
+// ---- reyting jadvali (vaqt bo'yicha) va qidiruv
+function rankList(cat,a){const m={};a.forEach(p=>m[p.u]=p);if(REG)m[UID]={u:UID,n:REG,r:XR};return Object.values(m).map(p=>{const x=(p.r&&p.r[cat])||{};return{u:p.u,n:p.n,e:Math.max(100,Math.min(4000,+x.e||1000)),g:+x.g||0}}).sort((x,y)=>y.e-x.e||y.g-x.g||(x.n<y.n?-1:1))}
+function showRank(u,a){const rows=CATS.map(([k])=>{const L=rankList(k,a),i=L.findIndex(p=>p.u===u);return{k,i:i+1,n:L.length,p:L[i]}}),p=rows[0].p;if(!p)return toast(t('nofetch'));
+$('svn').textContent='@'+p.n;let h='<div class="sg">';rows.forEach(r=>{h+=cell(CL(r.k)+' · '+r.p.g,r.p.e+' · #'+r.i+'/'+r.n)});$('svb').innerHTML=h+'</div>';
+if(u!==UID){const bt=document.createElement('button');bt.textContent=t('openprof');bt.onclick=()=>{$('sv').classList.remove('on');toast(t('loading'));fetchProf(u,d=>{if(d){storeProf(d);showPl(u)}else toast(t('nofetch'))})};$('svb').appendChild(bt)}
+$('sv').classList.add('on')}
 lb=function(){LBD=null;drLb();fetchRanks(a=>{LBD=a||[];drLb()})};
 function drLb(){const el=$('lt');el.innerHTML='';const tb=document.createElement('div');tb.className='row';tb.style.cssText='overflow-x:auto;flex-wrap:nowrap;margin-bottom:8px';
 CATS.forEach(([k])=>{const b=document.createElement('button');b.className='g thb'+(k===LCAT?' sel':'');b.style.cssText='width:auto;white-space:nowrap;padding:10px 14px';b.textContent=CL(k);b.onclick=()=>{LCAT=k;drLb()};tb.appendChild(b)});el.appendChild(tb);
-if(LBD===null){$('lnote').textContent=t('loading');return}$('lnote').textContent=REG?t('lbnote'):t('needtg');
-const m={};LBD.forEach(p=>m[p.u]=p);if(REG)m[UID]={u:UID,n:REG,r:XR};
-Object.values(m).map(p=>{const x=(p.r&&p.r[LCAT])||{};return{u:p.u,n:p.n,e:Math.max(100,Math.min(4000,+x.e||1000)),g:+x.g||0}}).sort((x,y)=>y.e-x.e||y.g-x.g).slice(0,100).forEach((p,i)=>{
-const d=document.createElement('div');d.className='card lr';d.innerHTML='<span></span><b></b><span></span>';d.children[0].textContent=['🥇','🥈','🥉'][i]||(i+1)+'.';d.children[1].textContent='@'+p.n+(p.u===UID?' ★':'');d.children[2].textContent=p.e+' ('+p.g+')';
-d.onclick=()=>{if(p.u===UID){prof();show('pr')}else{$('fid').value=p.u;findPl()}};el.appendChild(d)})}
-findPl=function(){const id=$('fid').value.trim().replace(/^@/,'').toLowerCase();if(!id)return;
-const go2=u=>{if(u===UID){prof();show('pr');return}toast(t('loading'));fetchProf(u,d=>{if(d){storeProf(d);showPl(u)}else if(PL[u])showPl(u);else toast(t('nofetch'))})};
-if(/^\d+$/.test(id))go2('tg'+id);else if(/^tg\d+$/.test(id)||/^l[a-z0-9]{7}$/.test(id)&&PL[id])go2(id);else{toast(t('loading'));topicGet(NT+id,d=>d&&d.u?go2(d.u):toast(t('nofetch')))}};
+if(LBD===null){$('lnote').textContent=t('loading');return}const L=rankList(LCAT,LBD),mi=L.findIndex(p=>p.u===UID);
+$('lnote').textContent=(REG&&mi>=0?t('myplace')+' #'+(mi+1)+' / '+L.length:t('needtg'))+' · '+t('lbnote');
+L.slice(0,100).forEach((p,i)=>{const d=document.createElement('div');d.className='card lr';d.innerHTML='<span></span><b></b><span></span>';d.children[0].textContent=['🥇','🥈','🥉'][i]||(i+1)+'.';d.children[1].textContent='@'+p.n+(p.u===UID?' ★':'');d.children[2].textContent=p.e+' ('+p.g+')';d.onclick=()=>showRank(p.u,LBD);el.appendChild(d)})}
+findPl=function(){const id=$('fid').value.trim().replace(/^@/,'').toLowerCase();if(!id)return;toast(t('loading'));
+fetchRanks(a=>{a=a||[];const hit=a.find(p=>p.n===id||p.u===id||p.u==='tg'+id)||(REG&&(REG===id||UID===id||UID==='tg'+id)?{u:UID}:null);if(hit)return showRank(hit.u,a);
+topicGet(NT+id,d=>{if(d&&d.u){if(d.u===UID)return showRank(UID,a);fetchProf(d.u,pf=>{if(pf){storeProf(pf);showPl(d.u)}else toast(t('nofetch'))})}else toast(t('nofetch'))})})};
 // ---- soat: soat/kun ko'rinishi
 const fm2=ms=>{const x=Math.ceil(Math.max(0,ms)/1000),h=x/3600|0,m=(x%3600)/60|0,s=x%60;return x>=86400?(x/86400|0)+'d '+(h%24)+'h':h?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):m+':'+String(s).padStart(2,'0')};
 clocks=function(){const on=G&&G.tc;$('ck1').style.display=on?'':'none';$('ck2').style.display=on?'':'none';if(!on)return;const o=G.me==='w'?'b':'w';
@@ -575,4 +579,3 @@ ap();
 if(user.id){if(!REG){showReg();topicGet(UT+UID,d=>{if(!REG&&d&&/^[a-z0-9_]{3,16}$/.test(d.un||'')){REG=d.un;sv('un',REG);P.name=REG;sv('p',P);menuP();show('m');pubRank()}})}else pubRank()}
 
 </script></body></html>
- 
