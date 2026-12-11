@@ -627,10 +627,10 @@ const n=RR.w+RR.d+RR.l;x.fillStyle='#1b232e';cvRR(x,50,450,1180,26,13);x.fill();
 x.textAlign='left';x.fillStyle='#f2f5f9';x.font='600 42px '+F;x.fillText('🏆 '+RR.w+'   🤝 '+RR.d+'   ❌ '+RR.l+'   ·   '+(n?Math.round(RR.w/n*100):0)+'%',50,560);
 GH.slice(0,8).reverse().forEach((h,i)=>{x.fillStyle={w:'#4ade80',d:'#9aa4b8',l:'#ff5d5d'}[h.r]||'#444';x.beginPath();x.arc(1030+i*28,546,12,0,7);x.fill()});
 x.fillStyle='#8a94a6';x.font='24px '+F;x.fillText(new Date().toLocaleDateString(),50,670);return c}
-function statImg(){const c=statCanvas(),url=c.toDataURL('image/png');$('svn').textContent='🖼 '+t('stat');$('svb').innerHTML='<img alt="" style="width:100%;border-radius:12px" src="'+url+'"><small>Rasmni bosib turib saqlang</small>';
+function shareStatText(){const n=RR.w+RR.d+RR.l,tx='♟ UZB CHESS · '+(REG||P.name)+'\n'+CATS.map(([k])=>CL(k)+': '+XR[k].e).join(' · ')+'\n🏆 '+RR.w+'  🤝 '+RR.d+'  ❌ '+RR.l+(n?'  ('+Math.round(RR.w/n*100)+'%)':''),l='https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+BOT)+'&text='+encodeURIComponent(tx);tg?tg.openTelegramLink(l):window.open(l)}
+function statImg(){const c=statCanvas(),url=c.toDataURL('image/png');$('svn').textContent='🖼 '+t('stat');$('svb').innerHTML='<img alt="" style="width:100%;border-radius:12px" src="'+url+'"><small></small>';
 const bt=(tx,f)=>{const b=document.createElement('button');b.textContent=tx;b.onclick=f;$('svb').appendChild(b)};
-bt('📤 Ulashish',()=>c.toBlob(b=>{const f=new File([b],'uzb-chess-stat.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else toast('Rasmni bosib turib saqlang')}));
-bt('⬇️ Yuklab olish',()=>{const a=document.createElement('a');a.href=url;a.download='uzb-chess-stat.png';document.body.appendChild(a);a.click();a.remove()});$('sv').classList.add('on')}
+bt('📤 Telegramda ulashish',shareStatText);$('sv').classList.add('on')}
 {const _p2=profStats;profStats=function(){_p2();$('stx').insertAdjacentHTML('beforeend','<div class="card"><button class="g" onclick="statImg()">🖼 Statistika rasmi</button><button class="g" onclick="copyOv()">📺 Strim havolasi (OBS)</button><input id="ovl" readonly style="display:none;font-size:13px"><small>OBS: Browser Source, 640×360</small></div>')}}
 // ---- OBS rejimi: shu fayl ?ov=1&n=NIK bilan ochilsa faqat statistika kartasi chiqadi
 function ovMode(){const q=new URLSearchParams(location.search);document.querySelectorAll('.s,.ov,#toast').forEach(e=>e.style.display='none');document.documentElement.style.background='transparent';document.body.style.cssText='background:transparent;margin:0;padding:0;overflow:hidden';
