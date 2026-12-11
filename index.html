@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>UZB CHESS</title>
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.addEventListener('error',function(e){if(!document.body)return;var d=document.getElementById('errbox');if(!d){d=document.createElement('pre');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;background:#300;color:#fff;font:12px monospace;padding:8px;margin:0;z-index:99999;white-space:pre-wrap';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent+=(e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?')+'\n'});</script>
+<title>UZB CHESS</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" onerror="this.remove();var q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js';document.head.appendChild(q)"></script>
 <style>
@@ -614,6 +616,4 @@ else{if(!legal(n).length){lzSay('✅ '+z.z.x);return lzEnd()}z.left--;lzSay('✅
 function lzEnd(){const z=LZ;z.over=1;z.busy=0;const d=lzDone();if(!d.includes(z.i)){d.push(z.i);sv('lz',d)}snd('e');$('lm').textContent+='\n\n🎉 Dars yakunlandi!';$('lnx').style.display=z.i<LZL.length-1?'':'none'}
 {const _gd=gd;gd=function(){_gd();const b=document.createElement('button');b.textContent='🎓 Interaktiv darslar: o‘zingiz o‘ynab o‘rganing';b.onclick=lsnList;$('gt').insertBefore(b,$('gt').firstChild)}}gd();
 // ===== STRIM HAVOLASI (OBS) + STATISTIKA RASMI =====
-function copyOv(){if(!REG)return toast(t('needtg'));const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('ov','1');u.searchParams.set('n',REG);const i=$('ovl');i.value=u.href;i.style.display='block';i.select();try{navigator.clipboard.writeText(u.href);toast('✅ Havola nusxalandi')}catch{toast('Havolani bosib turib nusxalang')}}
-const cvRR=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-function statCanvas(){const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d'),
+function copyOv(){if(!REG)return toast(t('needtg'));const u=new URL(location.href);u.search='';u.hash='';u.search
