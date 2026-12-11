@@ -579,6 +579,41 @@ clocks=function(){const on=G&&G.tc;$('ck1').style.display=on?'':'none';$('ck2').
 {const tr=document.querySelector('.tcb').parentNode;tr.innerHTML=[[60,'1′'],[300,'5′'],[600,'10′'],[3600,'1h'],[86400,'1d'],[0,'∞']].map(([v,l])=>`<button class="g tcb" data-v="${v}" onclick="setTC(${v})">${l}</button>`).join('');updTC()}
 ap();
 if(user.id){if(!REG){showReg();topicGet(UT+UID,d=>{if(!REG&&d&&okNick(d.un)){REG=d.un;sv('nk3',REG);P.name=REG;sv('p',P);menuP();show('m');pubRank()}})}else pubRank()}
-
-</script></body></html>
- 
+// ===== INTERAKTIV DARSLAR (taktika, mat usullari, tuzoqlar) =====
+const LZL=[
+{t:'Orqa qator mati',f:'6k1/5ppp/8/8/8/8/5PPP/R5K1 w - -',m:1,i:'Qora shoh o‘z piyodalari orqasida qamalib qolgan. Ruhingiz bilan oxirgi qatorga shax bering.',x:'Mat! Shoh o‘z piyodalari tufayli qocha olmadi. O‘zingiz o‘ynaganda ham shoh oldida "nafas katagi" qoldiring (masalan h3).'},
+{t:'Narvon mati (2 ruh)',f:'6k1/8/8/8/8/8/R7/1R4K1 w - -',m:2,i:'Ikki ruh bilan shohni chekkaga suring: birinchi ruh qatorni yopadi, ikkinchisi mat qiladi.',x:'Ikki ruh "narvon" yasadi: biri 7-qatorni yopdi, ikkinchisi 8-qatorda mat qildi.'},
+{t:'Bo‘g‘uvchi mat (ot)',f:'6rk/6pp/8/6N1/8/8/8/6K1 w - -',m:1,i:'Shoh o‘z donalari bilan o‘ralgan. Faqat ot hujum qila oladi, chunki u donalar ustidan sakraydi.',x:'Bo‘g‘uvchi mat! Shohga o‘z donalari yo‘l bermadi, ot esa to‘sib bo‘lmaydigan shax berdi.'},
+{t:'Farzin va shoh mati',f:'7k/8/5K2/8/8/8/8/6Q1 w - -',m:1,i:'Farzinni shohga yaqin qo‘ying va o‘z shohingiz bilan himoyalang. Ehtiyot bo‘ling: pat bo‘lib qolmasin!',x:'Mat! Farzin shohga tegib turibdi, uni faqat sizning shohingiz himoya qilyapti, shuning uchun urib bo‘lmaydi.'},
+{t:'Skolar mati (4 yurish)',steps:[['e2e4','e7e5','Markazni oling: e4 piyodasi fil va farzinga yo‘l ochadi.'],['f1c4','b8c6','Fil qora uchun eng zaif katak f7 ga nishon oldi: uni faqat shoh himoya qiladi.'],['d1h5','g8f6','Farzin ham f7 ga hujum qildi. Qora XATO qildi: mat xavfini ko‘rmadi. To‘g‘ri himoya: g6 yoki Qe7.'],['h5f7',null,'Mat! Farzin f7 da, uni fil himoya qilyapti. O‘zingizda f7 ni erta himoyalang.']]},
+{t:'Ahmoq mati (qora bilan)',me:'b',pre:'f2f3',steps:[['e7e5','g2g4','Oq f3 yurib shoh diagonalini ochdi. Bu yomon boshlanish.'],['d8h4',null,'Mat! Oq g4 bilan yana bir XATO qildi: e1–h4 diagonali ochiq, shoh qochmaydi. Piyodalarni shoh oldidan bekorga yurmang.']]},
+{t:'Legal tuzog‘i',steps:[['e2e4','e7e5','Markaz uchun kurash.'],['g1f3','d7d6','Ot e5 ni himoyalaydi.'],['f1c4','c8g4','Qora filni ot ustiga qo‘ydi (bog‘lash). Bu tuzoqqa yo‘l ochadi.'],['b1c3','g7g6','Qora tuzoqni sezmayapti.'],['f3e5','g4d1','Qurbonlik! Ot e5 ni oldi. Qora farzinni olishga shoshildi: bu XATO.'],['c4f7','e8e7','Shax! Fil f7 ni oldi, shoh e7 ga qochishga majbur.'],['c3d5',null,'Mat! Ot d5 va fil f7 shohni to‘sib qo‘ydi. Farzinni qurbon qilib mat qildingiz.']]},
+{t:'Vilka (ot taktikasi)',f:'r3k3/8/8/3N4/8/8/8/4K3 w - -',steps:[['d5c7','e8d7','Vilka! Ot bir yurishda shoh va ruhga hujum qildi.'],['c7a8',null,'Ruh yutildi! Vilka ot uchun eng sevimli taktika: ikki dona bir vaqtda xavf ostida.']]}];
+document.head.insertAdjacentHTML('beforeend','<style>#lbd{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;margin:6px 0;box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 5px #3a2c1e}#lbd.th1 .q.l{background:#eeeed2}#lbd.th1 .q.d{background:#769656}#lbd.th2 .q.l{background:#dee3e6}#lbd.th2 .q.d{background:#8ca2ad}</style>');
+document.body.insertAdjacentHTML('afterbegin','<div class="s" id="lsn"><button class="g" onclick="show(\'gd\')" data-i="back"></button><h2>🎓 Interaktiv darslar</h2><div id="lsl"></div></div><div class="s" id="lp"><button class="g" onclick="lsnList()" data-i="back"></button><h2 id="lpt"></h2><div id="lbd"></div><div class="card" id="lm" style="white-space:pre-line;font-size:17px;line-height:1.5"></div><div class="row"><button class="g" onclick="lzHint()">💡</button><button class="g" onclick="lzStart(LZ.i)">↻</button><button id="lnx" onclick="lzStart(LZ.i+1)" style="display:none">▶</button></div></div>');
+document.querySelectorAll('#lsn [data-i],#lp [data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+let LZ=null;const lzDone=()=>ld('lz',[]),lzSay=x=>{$('lm').textContent='🤖 '+x},lzFind=(st,s)=>legal(st).find(m=>sq(m.f)+sq(m.t)===s.slice(0,4)&&(m.pr||'')===(s[4]||''));
+function lsnList(){const el=$('lsl');el.innerHTML='';const dn=lzDone();LZL.forEach((z,i)=>{const b=document.createElement('button');b.className='g';b.style.textAlign='left';b.textContent=(dn.includes(i)?'✅ ':'▶ ')+(i+1)+'. '+z.t;b.onclick=()=>lzStart(i);el.appendChild(b)});show('lsn')}
+function lzStart(i){if(i>=LZL.length)return lsnList();const z=LZL[i];let st=z.f?fenSt(z.f):initSt();const me=z.me||st.t;LZ={i,z,st,me,sel:-1,lm:null,hint:null,k:0,left:z.m||0,wr:0,over:0,busy:0};
+if(z.pre){const m=lzFind(st,z.pre);LZ.st=mk(st,m);LZ.lm=m}$('lpt').textContent=(i+1)+'. '+z.t;$('lnx').style.display='none';lzSay(z.i||'Yurishlarni birin-ketin bajaring. Xato qilsangiz, men tushuntiraman.');show('lp');lzDraw()}
+function lzDraw(){const z=LZ,bd=$('lbd');bd.innerHTML='';bd.className='th'+TH;const fl=z.me==='b',tg=z.sel>=0?legal(z.st).filter(m=>m.f===z.sel).map(m=>m.t):[],ck=inChk(z.st);
+for(let i=0;i<64;i++){const s=fl?63-i:i,p=z.st.b[s],d=document.createElement('div'),r=s>>3,c=s&7;
+d.className='q '+((r+c)%2?'d':'l')+(z.sel===s?' sel':'')+(z.lm&&(z.lm.f===s||z.lm.t===s)?' lm':'')+(z.hint&&(z.hint.f===s||z.hint.t===s)?' hint':'')+(tg.includes(s)?(p?' tc':' t'):'');
+if(p){const e=document.createElement('span');e.textContent=GL[p.toLowerCase()]+'\uFE0E';e.className='pc '+(isW(p)?'pw':'pb');d.appendChild(e);if(ck&&p===(z.st.t==='w'?'K':'k'))d.classList.add('ck')}
+d.onclick=()=>lzTap(s);bd.appendChild(d)}}
+function lzTap(s){const z=LZ;if(!z||z.over||z.busy||z.st.t!==z.me)return;const p=z.st.b[s];if(z.sel>=0){const m=legal(z.st).find(x=>x.f===z.sel&&x.t===s);if(m)return lzTry(m)}z.sel=p&&isW(p)===(z.me==='w')?s:-1;lzDraw()}
+function lzKey(){const z=LZ;return z.z.steps?lzFind(z.st,z.z.steps[z.k][0]):legal(z.st).find(x=>okMove(z.st,x,z.left))}
+function lzHint(){const z=LZ;if(!z||z.over||z.busy)return;const k=lzKey();if(k){z.hint={f:k.f,t:k.t};lzDraw()}}
+function lzTry(m){const z=LZ,st=z.st,S=z.z.steps;z.sel=-1;const ok=S?sq(m.f)+sq(m.t)===S[z.k][0]:okMove(st,m,z.left);
+if(!ok){z.wr++;const n=mk(st,m),l2=legal(n),r=!l2.length?'Pat! Raqibda yurish qolmadi. Bu mat emas, durang bo‘ladi.':inChk(n)?'Shax berdingiz, lekin raqib qochib qutuldi.':l2.some(x=>x.t===m.t)?'Bu yurishda donangiz urib olinadi.':'Bu yurish rejaga mos emas: raqibga vaqt beradi.',k=lzKey();let msg='❌ Xato! '+r;
+if(z.wr>=2&&k){z.hint={f:k.f,t:k.t};msg+='\n\n💡 Kerakli yurish: '+GL[st.b[k.f].toLowerCase()]+' '+sq(k.f)+'→'+sq(k.t)+'.\n'+(S?S[z.k][2]:z.z.i)}else msg+='\nYana urinib ko‘ring.';
+lzSay(msg);snd('c');return lzDraw()}
+z.wr=0;z.hint=null;z.busy=1;z.st=mk(st,m);z.lm=m;snd('m');lzDraw();const n=z.st;
+if(S){const e=S[z.k];lzSay('✅ '+e[2]);z.k++;if(!e[1])return lzEnd();setTimeout(()=>{const rm=lzFind(z.st,e[1]);z.st=mk(z.st,rm);z.lm=rm;z.busy=0;snd('m');lzDraw()},900)}
+else{if(!legal(n).length){lzSay('✅ '+z.z.x);return lzEnd()}z.left--;lzSay('✅ To‘g‘ri! Raqib himoyalanmoqda…');setTimeout(()=>{const r=pickMove(n,legal(n),3);z.st=mk(n,r);z.lm=r;z.busy=0;lzSay('Endi mat qiling!');snd('m');lzDraw()},900)}}
+function lzEnd(){const z=LZ;z.over=1;z.busy=0;const d=lzDone();if(!d.includes(z.i)){d.push(z.i);sv('lz',d)}snd('e');$('lm').textContent+='\n\n🎉 Dars yakunlandi!';$('lnx').style.display=z.i<LZL.length-1?'':'none'}
+{const _gd=gd;gd=function(){_gd();const b=document.createElement('button');b.textContent='🎓 Interaktiv darslar: o‘zingiz o‘ynab o‘rganing';b.onclick=lsnList;$('gt').insertBefore(b,$('gt').firstChild)}}gd();
+// ===== STRIM HAVOLASI (OBS) + STATISTIKA RASMI =====
+function copyOv(){if(!REG)return toast(t('needtg'));const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('ov','1');u.searchParams.set('n',REG);const i=$('ovl');i.value=u.href;i.style.display='block';i.select();try{navigator.clipboard.writeText(u.href);toast('✅ Havola nusxalandi')}catch{toast('Havolani bosib turib nusxalang')}}
+const cvRR=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+function statCanvas(){const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d'),
